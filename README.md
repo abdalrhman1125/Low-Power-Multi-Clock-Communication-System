@@ -1,4 +1,4 @@
-# UART-Controlled RegFile & ALU System — RTL to DFT ASIC Flow
+# Low-Power Multi-Clock Communication System — RTL to DFT ASIC Flow
 
 A multi-clock digital system written in Verilog. It takes commands over UART, runs them on a Register File or an ALU, and sends the result back over UART. I took the design through the front half of the digital back-end flow: **RTL → Simulation → Lint → Synthesis → Formality → DFT (Scan Insertion) → Formality**.
 
