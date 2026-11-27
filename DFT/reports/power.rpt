@@ -1,0 +1,101 @@
+Loading db file '/home/ICer/Projects/System/std_cells/scmetro_tsmc_cl013g_rvt_ss_1p08v_125c.db'
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Information: The clock 'ALU_CLK' does not have a period. (PWR-648)
+Information: The clock 'RX_CLK' does not have a period. (PWR-648)
+Information: The clock 'TX_CLK' does not have a period. (PWR-648)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+ 
+****************************************
+Report : power
+        -hier
+        -analysis_effort low
+Design : SYS_TOP
+Version: O-2018.06-SP1
+Date   : Sat Oct 10 03:09:26 2026
+****************************************
+
+
+Library(s) Used:
+
+    scmetro_tsmc_cl013g_rvt_ss_1p08v_125c (File: /home/ICer/Projects/System/std_cells/scmetro_tsmc_cl013g_rvt_ss_1p08v_125c.db)
+
+
+Operating Conditions: scmetro_tsmc_cl013g_rvt_ss_1p08v_125c   Library: scmetro_tsmc_cl013g_rvt_ss_1p08v_125c
+Wire Load Model Mode: top
+
+
+Global Operating Voltage = 1.08 
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000pf
+    Time Units = 1ns
+    Dynamic Power Units = 1mW    (derived from V,C,T units)
+    Leakage Power Units = 1pW
+
+
+--------------------------------------------------------------------------------
+                                       Switch   Int      Leak     Total
+Hierarchy                              Power    Power    Power    Power    %
+--------------------------------------------------------------------------------
+SYS_TOP                                1.81e-02 8.17e-02 1.39e+07    0.114 100.0
+  U0_CLK_GATE (CLK_GATE)                  0.000 1.17e-04 1.78e+04 1.35e-04   0.1
+  U0_ALU (ALU_test_1)                  9.86e-05 4.06e-03 4.23e+06 8.38e-03   7.4
+    mult_49 (ALU_DW02_mult_0)          1.52e-05 3.86e-06 1.65e+06 1.67e-03   1.5
+    add_43 (ALU_DW01_add_0)            1.97e-06 2.43e-05 2.05e+05 2.31e-04   0.2
+    sub_46 (ALU_DW01_sub_0)            2.98e-06 2.58e-05 2.48e+05 2.76e-04   0.2
+    div_52 (ALU_DW_div_uns_0)          1.00e-05 6.05e-05 1.24e+06 1.31e-03   1.2
+  U0_RegFile (RegFile_test_1)          3.42e-03 3.06e-02 3.06e+06 3.71e-02  32.6
+  U0_SYS_CTRL (SYS_CTRL_test_1)        1.34e-05 1.61e-03 4.59e+05 2.08e-03   1.8
+  U0_UART (UART_test_1)                2.21e-03 1.31e-02 2.38e+06 1.77e-02  15.6
+    U0_UART_RX (UART_RX_test_1)        1.50e-03 7.70e-03 1.64e+06 1.08e-02   9.5
+      U0_stp_chk (stp_chk_test_1)      2.72e-05 2.28e-04 2.18e+04 2.77e-04   0.2
+      U0_par_chk (par_chk_DATA_WIDTH8_test_1)
+                                       5.12e-05 2.83e-04 1.25e+05 4.58e-04   0.4
+      U0_strt_chk (strt_chk_test_1)    1.40e-06 2.12e-04 2.15e+04 2.35e-04   0.2
+      U0_deserializer (deserializer_DATA_WIDTH8_test_1)
+                                       6.61e-05 1.72e-03 2.71e+05 2.06e-03   1.8
+      U0_data_sampling (data_sampling_test_1)
+                                       1.49e-04 1.25e-03 3.89e+05 1.79e-03   1.6
+      U0_edge_bit_counter (edge_bit_counter_test_1)
+                                       5.23e-04 2.76e-03 4.05e+05 3.69e-03   3.2
+      U0_uart_fsm (uart_rx_fsm_DATA_WIDTH8_test_1)
+                                       2.51e-04 1.22e-03 4.07e+05 1.88e-03   1.7
+    U0_UART_TX (UART_TX_DATA_WIDTH8_test_1)
+                                       6.81e-04 5.36e-03 7.30e+05 6.78e-03   6.0
+      U0_parity_calc (parity_calc_WIDTH8_test_1)
+                                       1.34e-05 1.84e-03 2.97e+05 2.15e-03   1.9
+      U0_mux (mux_test_1)              1.63e-04 2.89e-04 2.94e+04 4.82e-04   0.4
+      U0_Serializer (Serializer_WIDTH8_test_1)
+                                       1.12e-04 2.39e-03 2.80e+05 2.79e-03   2.5
+      U0_fsm (uart_tx_fsm_test_1)      7.78e-06 8.13e-04 1.18e+05 9.39e-04   0.8
+  U1_ClkDiv (ClkDiv_test_1)            4.16e-05 2.11e-03 5.80e+05 2.73e-03   2.4
+    add_49 (ClkDiv_1_DW01_inc_0)          0.000    0.000 8.37e+04 8.37e-05   0.1
+  U0_CLKDIV_MUX (CLKDIV_MUX)           1.87e-05 1.54e-05 4.55e+04 7.95e-05   0.1
+  U0_ClkDiv (ClkDiv_test_0)            2.43e-04 2.88e-03 5.48e+05 3.67e-03   3.2
+    add_49 (ClkDiv_0_DW01_inc_0)       1.17e-05 4.58e-05 8.35e+04 1.41e-04   0.1
+  U0_PULSE_GEN (PULSE_GEN_test_1)      2.01e-06 4.76e-04 3.24e+04 5.11e-04   0.4
+  U0_UART_FIFO (Async_fifo_test_1)     2.22e-03 2.18e-02 2.21e+06 2.62e-02  23.1
+    u_r2w_sync (DF_Sync_DATA_SIZE4_test_0)
+                                       9.57e-07 1.58e-03 1.08e+05 1.69e-03   1.5
+    u_fifo_rd (fifo_rd_test_1)         1.11e-05 1.63e-03 2.62e+05 1.90e-03   1.7
+    u_fifo_wr (fifo_wr_test_1)         2.67e-06 1.59e-03 2.54e+05 1.85e-03   1.6
+    u_w2r_sync (DF_Sync_DATA_SIZE4_test_1)
+                                       1.26e-07 1.57e-03 1.08e+05 1.67e-03   1.5
+    u_fifo_mem (fifo_mem_A_SIZE3_D_SIZE8_F_DEPTH8_P_SIZE4_test_1)
+                                       1.70e-03 1.53e-02 1.47e+06 1.85e-02  16.3
+  U0_ref_sync (DATA_SYNC_NUM_STAGES2_BUS_WIDTH8_test_1)
+                                       3.24e-08 2.34e-03 2.10e+05 2.55e-03   2.2
+  U6_MUX2x1 (MUX2x1_6)                 9.92e-06 4.30e-05 1.26e+04 6.56e-05   0.1
+  U5_MUX2x1 (MUX2x1_7)                 9.92e-06 4.30e-05 1.25e+04 6.55e-05   0.1
+  U1_RST_SYNC (RST_SYNC_NUM_STAGES2_test_1)
+                                       1.67e-04 6.24e-04 2.92e+04 8.21e-04   0.7
+  U0_RST_SYNC (RST_SYNC_NUM_STAGES2_test_0)
+                                       1.07e-05 5.87e-04 2.98e+04 6.27e-04   0.6
+  U7_MUX2x1 (MUX2x1_0)                 6.00e-05 4.64e-05 1.15e+04 1.18e-04   0.1
+  U4_MUX2x1 (MUX2x1_2)                 3.70e-04 1.66e-04 5.75e+03 5.41e-04   0.5
+  U3_MUX2x1 (MUX2x1_3)                 6.10e-04 1.73e-04 6.19e+03 7.89e-04   0.7
+  U2_MUX2x1 (MUX2x1_4)                 9.36e-04 1.75e-04 5.87e+03 1.12e-03   1.0
+  U1_MUX2x1 (MUX2x1_5)                 5.20e-04 1.72e-04 6.19e+03 6.98e-04   0.6
+  U0_MUX2x1 (MUX2x1_1)                 5.26e-03 3.47e-04 1.06e+04 5.62e-03   4.9
+1

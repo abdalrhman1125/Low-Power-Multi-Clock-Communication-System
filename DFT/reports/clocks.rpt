@@ -1,0 +1,38 @@
+ 
+****************************************
+Report : clocks
+Design : SYS_TOP
+Version: O-2018.06-SP1
+Date   : Sat Oct 10 03:09:26 2026
+****************************************
+
+Attributes:
+    d - dont_touch_network
+    f - fix_hold
+    p - propagated_clock
+    G - generated_clock
+    g - lib_generated_clock
+
+Clock          Period   Waveform            Attrs     Sources
+--------------------------------------------------------------------------------
+ALU_CLK       -         -                   G d       {U0_CLK_GATE/GATED_CLK}
+REF_CLK         20.00   {0 10}              d         {REF_CLK}
+RX_CLK        -         -                   G d       {U1_ClkDiv/o_div_clk}
+TX_CLK        -         -                   G d       {U0_ClkDiv/o_div_clk}
+UART_CLK       271.30   {0 135.648}         d         {UART_CLK}
+scan_clk       100.00   {0 50}              d         {scan_clk}
+--------------------------------------------------------------------------------
+
+Generated     Master         Generated      Master         Waveform
+Clock         Source         Source         Clock          Modification
+--------------------------------------------------------------------------------
+ALU_CLK       U0_MUX2x1/OUT  {U0_CLK_GATE/GATED_CLK}
+                                            *              divide_by(1)
+RX_CLK        U1_MUX2x1/OUT  {U1_ClkDiv/o_div_clk}
+                                            *              divide_by(1)
+TX_CLK        U1_MUX2x1/OUT  {U0_ClkDiv/o_div_clk}
+                                            *              divide_by(32)
+--------------------------------------------------------------------------------
+Warning: Some clocks have no period defined.  These clocks will not
+	be considered for timing. (RPT-27)
+1

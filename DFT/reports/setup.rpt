@@ -1,0 +1,58 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : SYS_TOP
+Version: O-2018.06-SP1
+Date   : Sat Oct 10 03:09:26 2026
+****************************************
+
+Operating Conditions: scmetro_tsmc_cl013g_rvt_ss_1p08v_125c   Library: scmetro_tsmc_cl013g_rvt_ss_1p08v_125c
+Wire Load Model Mode: top
+
+  Startpoint: U0_SYS_CTRL/cs_reg[1]
+              (rising edge-triggered flip-flop clocked by scan_clk)
+  Endpoint: U0_CLK_GATE/Latch_Out_reg
+            (negative level-sensitive latch clocked by scan_clk)
+  Path Group: scan_clk
+  Path Type: max
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock scan_clk (rise edge)                              0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  U0_SYS_CTRL/cs_reg[1]/CK (SDFFRQX2M)                    0.00       0.00 r
+  U0_SYS_CTRL/cs_reg[1]/Q (SDFFRQX2M)                     0.47       0.47 f
+  U0_SYS_CTRL/U56/Y (NOR2X2M)                             0.21       0.68 r
+  U0_SYS_CTRL/U17/Y (INVX2M)                              0.10       0.78 f
+  U0_SYS_CTRL/U3/Y (OAI32X1M)                             0.54       1.32 r
+  U0_SYS_CTRL/CLK_EN (SYS_CTRL_test_1)                    0.00       1.32 r
+  U0_CLK_GATE/CLK_EN (CLK_GATE)                           0.00       1.32 r
+  U0_CLK_GATE/Latch_Out_reg/D (TLATNX2M)                  0.00       1.32 r
+  data arrival time                                                  1.32
+
+  clock scan_clk (fall edge)                             50.00      50.00
+  clock network delay (ideal)                             0.00      50.00
+  clock uncertainty                                      -0.20      49.80
+  U0_CLK_GATE/Latch_Out_reg/GN (TLATNX2M)                 0.00      49.80 f
+  time borrowed from endpoint                             0.00      49.80
+  data required time                                                49.80
+  --------------------------------------------------------------------------
+  data required time                                                49.80
+  data arrival time                                                 -1.32
+  --------------------------------------------------------------------------
+  slack (MET)                                                       48.48
+
+  Time Borrowing Information
+  --------------------------------------------------------------
+  scan_clk nominal pulse width                           50.00   
+  library setup time                                     -0.15   
+  --------------------------------------------------------------
+  max time borrow                                        49.85   
+  actual time borrow                                      0.00   
+  --------------------------------------------------------------
+
+
+1
