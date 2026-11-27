@@ -17,34 +17,9 @@ Data and reset release cross between the domains through **RST_SYNC** (one per d
 
 ## 🏗️ Architecture
 
-```mermaid
-flowchart LR
-    RX_IN([UART_RX_IN]) --> UART_RX
-    subgraph D2[UART_CLK domain]
-        UART_RX
-        UART_TX
-        PULSE_GEN
-        CLKDIV_RX[ClkDiv / CLKDIV_MUX<br/>RX_CLK]
-        CLKDIV_TX[ClkDiv<br/>TX_CLK]
-        RST2[RST_SYNC]
-    end
-    subgraph D1[REF_CLK domain]
-        SYS_CTRL
-        RegFile
-        ALU
-        CLK_GATE
-        RST1[RST_SYNC]
-    end
-    UART_RX -- P_DATA / Data_Valid --> DATA_SYNC --> SYS_CTRL
-    SYS_CTRL <--> RegFile
-    SYS_CTRL --> ALU
-    CLK_GATE -- ALU_CLK --> ALU
-    RegFile -- REG0/REG1 operands --> ALU
-    SYS_CTRL -- WR_DATA / WR_INC --> ASYNC_FIFO
-    ASYNC_FIFO -- RD_DATA / EMPTY --> UART_TX
-    UART_TX -- Busy --> PULSE_GEN -- RD_INC --> ASYNC_FIFO
-    UART_TX --> TX_OUT([UART_TX_O])
-```
+<p align="center">
+  <img src="docs/block_diagram.png" alt="SYS_TOP block diagram" width="750"/>
+</p>
 
 ### Functional Blocks
 
@@ -84,6 +59,10 @@ flowchart LR
 | `0xBB` — RF Read | `0xBB` → Address | Read a register and send it back over UART |
 | `0xCC` — ALU with operands | `0xCC` → A → B → ALU_FUN | Load operands into REG0/REG1, then run the ALU |
 | `0xDD` — ALU without operands | `0xDD` → ALU_FUN | Run the ALU on the operands already stored |
+
+<p align="center">
+  <img src="docs/uart_frames.png" alt="UART frame and command sequences" width="850"/>
+</p>
 
 **ALU operations:** ADD, SUB, MUL, DIV, AND, OR, NAND, NOR, XOR, XNOR, compare (A = B), compare (A > B), shift right (A >> 1), shift left (A << 1).
 
@@ -153,6 +132,7 @@ All **16 scenarios passed** with no failures. Lint was done with **SpyGlass** (`
 │   ├── Top/                  # SYS_TOP.v and SYS_TOP_dft.v (scan-ready top)
 │   ├── SYS_TOP_TB/           # Self-checking testbench
 │   ├── UART/  ALU/  RegFile/  SYS_CTRL/  ASYNC_FIFO/ ...
+├── docs/                     # Figures used in this README
 ├── do_files/                 # QuestaSim run.do and wave.do
 ├── LInting/                  # SpyGlass lint report
 ├── Synthesis/                # DC script, constraints, netlist, SDC/SDF, reports
